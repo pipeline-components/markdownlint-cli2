@@ -6,11 +6,11 @@ FROM pipelinecomponents/base-entrypoint:0.5.0 as entrypoint
 # ==============================================================================
 # Component specific
 # ------------------------------------------------------------------------------
-FROM node:24.22.3-alpine
+FROM node:26.13.1-alpine
 WORKDIR /app/
 COPY app /app/
 ENV PATH "$PATH:/app/node_modules/.bin/"
-RUN yarn install --frozen-lockfile && yarn cache clean
+RUN npm ci --no-cache
 
 # ==============================================================================
 # Generic for all components
